@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Jeff Gerber | Education & Youth Programs</title>
+  <meta name="description" content="Keynotes, workshops, and programs for schools, students, and educators. Build belonging, improve culture, and empower leadership.">
+  
+  <!-- FONTS: Bebas Neue (headings) + Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="Images/logo.png" type="image/x-icon">
+  <style>
+    /* ===== RESET & BASE (LIGHTER, CLEAN) ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #1e1e1e;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --red: #C41E1E;
+      --red-dark: #9E1616;
+      --black: #0A0A0A;
+      --dark-bg: #111111;
+      --dark-surface: #1A1A1A;
+      --white: #FFFFFF;
+      --light-bg: #F8F8FA;
+      --gray-light: #F0F0F2;
+      --gray-text: #444444;
+      --border-light: #E0E0E0;
+      --border-dark: #2A2A2A;
+      --section-pad: 90px 0;
+      --max-w: 1200px;
+    }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; width: 100%; }
+    .section { padding: var(--section-pad); }
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 23px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+    }
+    /* .section-label::before { content: ''; display: block; width: 30px; height: 2px; background: var(--red); } */
+    
+    h2.section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 6vw, 68px);
+      font-weight: 400;
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h2.section-title span { color: var(--red); }
+
+    /* Background alternation */
+    .bg-dark { background: var(--dark-bg); color: #fff; }
+    .bg-dark .section-title { color: #fff; }
+    .bg-white { background: var(--white); color: var(--black); }
+    .bg-light { background: var(--light-bg); color: var(--black); }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-outline-light { background: transparent; color: #fff; border: 2px solid #fff; }
+    .btn-outline-light:hover { background: #fff; color: var(--black); }
+    .btn-outline-dark { background: transparent; color: var(--black); border: 2px solid var(--black); }
+    .btn-outline-dark:hover { background: var(--black); color: #fff; }
+
+    /* ===== NAVBAR (DARK) ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2a2a2a;
+      padding: 0 24px;
+      height: 76px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; font-weight: 400;
+      letter-spacing: 1.5px; text-decoration: none; color: #fff;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+    .nav-links a {
+      color: #ccc; text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 8px 12px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; }
+    .mobile-menu {
+      display: none; position: fixed; top: 76px; left: 0; right: 0;
+      background: #0a0a0a; padding: 24px 24px 32px;
+      border-bottom: 3px solid var(--red); z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; color: #eee; text-decoration: none;
+      font-family: 'Poppins', sans-serif; font-weight: 500;
+      font-size: 16px; padding: 14px 0; border-bottom: 1px solid #333;
+    }
+
+    /* ===== HERO (DARK) WITH FADED RIGHT IMAGE ===== */
+    #edu-hero {
+      position: relative;
+      min-height: 90vh;
+      padding-top: 76px;
+      display: flex;
+      align-items: center;
+      background: var(--dark-bg);
+      overflow: hidden;
+    }
+    .hero-bg-image {
+
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 100%;
+
+  background: url('https://res.cloudinary.com/dwdxbi7op/image/upload/q_auto/f_auto/v1776228758/bg_img_3_sbp1pk.jpg') no-repeat center right/cover;
+
+  filter: brightness(1.3); /* increase brightness */
+  opacity: 1;
+  z-index: 1;
+
+    }
+    .hero-overlay-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10,10,10,0.98) 35%, rgba(10,10,10,0.3) 100%);
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 700px;
+      padding: 80px 24px;
+    }
+    .hero-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px; font-weight: 700; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 24px;
+    }
+    .hero-content h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 9vw, 100px);
+      font-weight: 400; text-transform: uppercase;
+      line-height: 0.95; color: #fff;
+      margin-bottom: 28px;
+    }
+    .hero-content h1 span { color: var(--red); }
+    .hero-subhead {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px; font-weight: 500;
+      color: #ddd; margin-bottom: 40px;
+    }
+
+    /* ===== EDUCATION REEL (moved lower) ===== */
+    #edu-reel {
+      background: var(--white);
+      padding: 70px 0;
+    }
+    .reel-container {
+      max-width: 900px; margin: 0 auto;
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .reel-placeholder {
+      position: relative; padding-bottom: 56.25%; height: 0;
+      background: #f0f0f0;
+    }
+    .reel-placeholder iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* ===== PROGRAMS GRID (WHITE CARDS) ===== */
+    .programs-intro {
+      max-width: 700px; margin-bottom: 48px;
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .program-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      padding: 36px 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    /* 7th card (graduation) full width */
+    .program-card.full-width-card {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 30px;
+    }
+    .full-width-card .card-text {
+      flex: 2;
+    }
+    .full-width-card .card-image {
+      flex: 1;
+      min-width: 200px;
+      border-radius: 6px;
+      overflow: hidden;
+      mask-image: linear-gradient(to left, transparent, black 30%);
+      -webkit-mask-image: linear-gradient(to left, transparent, black 30%);
+    }
+    .full-width-card .card-image img {
+      width: 100%; height: 180px;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+    }
+    .program-card:hover {
+      border-color: var(--red);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+      transform: translateY(-3px);
+    }
+    .program-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; font-weight: 400;
+      text-transform: uppercase; margin-bottom: 16px;
+      color: var(--black);
+      line-height: 1.1;
+    }
+    .program-card p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; color: #555; line-height: 1.7;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    .program-tag {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 16px;
+    }
+    .program-card .btn {
+      align-self: flex-start;
+    }
+
+    /* ===== TESTIMONIALS (LIGHT) ===== */
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; margin-top: 48px;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      padding: 36px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .testi-card p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; color: #222; line-height: 1.7; font-style: normal;
+    }
+    .testi-author {
+      margin-top: 24px; padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .testi-author strong { display: block; font-weight: 700; color: #000; }
+    .testi-author span { font-size: 13px; color: var(--red); text-transform: uppercase; }
+
+    /* ===== OUTCOMES (DARK) ===== */
+    .outcomes-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 24px; margin-top: 48px;
+    }
+    .outcome-card {
+      background: var(--dark-surface);
+      border: 1px solid #2a2a2a;
+      padding: 36px 32px;
+    }
+    .outcome-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; font-weight: 400; text-transform: uppercase;
+      margin-bottom: 16px; color: #fff;
+    }
+    .outcome-card p {
+      font-family: 'Poppins', sans-serif;
+      color: #ccc; line-height: 1.7;
+    }
+
+    /* ===== FOOTER (DARK) ===== */
+    footer {
+      background: #0a0a0a;
+      color: #aaa;
+      padding: 50px 0 30px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+    .footer-nav a { color: #aaa; text-decoration: none; display: block; margin-bottom: 8px; }
+    .footer-social { display: flex; gap: 18px; margin-top: 16px; }
+    .footer-social a { color: #aaa; transition: color 0.2s; }
+    .footer-social a:hover { color: var(--red); }
+    .footer-social svg { width: 22px; height: 22px; fill: currentColor; }
+
+    /* Responsive */
+    @media(max-width: 900px) {
+      .programs-grid { grid-template-columns: 1fr; }
+      .program-card.full-width-card { flex-direction: column; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .outcomes-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 768px) {
+      .nav-links, .nav-right .btn { display: none; }
+      .hamburger { display: flex; }
+      .hero-bg-image { width: 100%; opacity: 0.25; mask-image: linear-gradient(to top, black, transparent); }
+      .hero-overlay-gradient { background: rgba(10,10,10,0.85); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DARK NAVIGATION -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="education.html" style="color:var(--red);">Education & Youth</a></li>
+    <li><a href="corporate.html">Corporate</a></li>
+    <li><a href="meeting-professionals.html">Meeting Pros</a></li>
+    <li><a href="merch-page.html">Merch</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="btn btn-red">Book Jeff</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="education.html">Education & Youth</a>
+  <a href="corporate.html">Corporate</a>
+  <a href="meeting-professionals.html">Meeting Pros</a>
+  <a href="merch-page.html">Merch</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-red">Book Jeff</a>
+</div>
+
+<!-- HERO (FADED RIGHT IMAGE, PREMIUM BLEND) -->
+<section id="edu-hero">
+  <div class="hero-bg-image"></div>
+  <div class="hero-overlay-gradient"></div>
+  <div class="container" style="position:relative; z-index:3;">
+    <div class="hero-content">
+      <div class="hero-eyebrow">KEYNOTE SPEAKER & CULTURE ARCHITECT</div>
+      <h1>We All Long to <span>Belong</span></h1>
+      <p class="hero-subhead">Building cultures of belonging where every student is seen, heard, and valued.</p>
+      <div style="display: flex; gap: 16px;">
+        <a href="contact.html" class="btn btn-red">Book Jeff</a>
+        <a href="#programs" class="btn btn-outline-light">Explore Programs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS (7 PROGRAMS, 7th FULL WIDTH WITH IMAGE) -->
+<section id="programs" class="section bg-light">
+  <div class="container">
+    <div class="section-label">Choose Your Audience</div>
+    <h2 class="section-title">Programs Built for <span>Real Schools</span></h2>
+    <div class="programs-intro">
+      <p style="font-size:18px; color:var(--gray-text);">Jeff doesn't do one-size-fits-all. Every program is tailored to your school's culture — the biggest ship in leadership is relationship.</p>
+    </div>
+    
+    <div class="programs-grid">
+      <!-- 1 -->
+      <div class="program-card">
+        <span class="program-tag">School Assembly</span>
+        <h3>A School Where Everyone Belongs</h3>
+        <p>Young people today self report to be more lonely, more anxious, less happy, and less connected than previous generations. Find out how the Belonging Blueprint™ can help boost wellbeing, improve attendance, address disruptive behaviour and help make your school a place people want to be everyday.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      <!-- 2 -->
+      <div class="program-card">
+        <span class="program-tag">School Assembly</span>
+        <h3>The Power of Us Assembly</h3>
+        <p>Coming together to insure everyone is seen, heard, and valued for their authentic selves takes everyone. This important message addresses the importance of pro-social behaviours and inclusion.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      <!-- 3 -->
+      <div class="program-card">
+        <span class="program-tag">Staff</span>
+        <h3>Staff Professional Development and Teambuilding</h3>
+        <p>Educators will leave this engaging and interactive training on The School Culture Triangle™ knowing The Why, with all the Tools, how to use their Time, and work as a Team to build the school culture they have always dreamed of.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      <!-- 4 -->
+      <div class="program-card">
+        <span class="program-tag">Student Leaders</span>
+        <h3>Biggest Ship In Leadership is Relationship Workshop</h3>
+        <p>Capitalizing on his years leading one of the largest and most impactful student leadership groups in the country, Jeff empowers students to focus on relationships as the key to impactful leadership in their school and community.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      <!-- 5 -->
+      <div class="program-card">
+        <span class="program-tag">Parents</span>
+        <h3>The Digital Parenting Playbook</h3>
+        <p>Bringing parents onboard with how to meet the challenges of raising humans in this digital age is a piece of the puzzle that schools sometimes miss. This research and experience based presentation helps parents build bridges and belonging at home that will make a difference at school as well.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      <!-- 6 -->
+      <div class="program-card">
+        <span class="program-tag">Grade Specific</span>
+        <h3>Your School. Your Way. Starting Now.</h3>
+        <p>The first year of high school can be both an anxious and exciting time for students. This grade 9 freshman program will build on the excitement and help students chart a course for a memorable high school experience.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      <!-- 7. FULL WIDTH CARD: Been There. Done That. + blended image -->
+      <div class="program-card full-width-card">
+        <div class="card-text">
+          <span class="program-tag">Grade Specific · Graduation</span>
+          <h3>Been There. Done That. What's Next?</h3>
+          <p>Graduation is a time for students to reflect on the years they spent together and look ahead to life after high school. This program for graduates will allow students to celebrate how far they have come and prepare them for the world after graduation.</p>
+          <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+        </div>
+        <div class="card-image">
+          <img src="Images/jeff-grad.jpg" alt="Graduation program" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (updated: removed Natalie, added Rana) -->
+<section id="testimonials" class="section bg-white">
+  <div class="container">
+    <div class="section-label">What Educators and Leaders Say</div>
+    <h2 class="section-title">Real Voices, <span>Real Impact</span></h2>
+    
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Jeff understands the art of story-telling to develop an inspirational message for students. He connected with 1000 students and staff and got them engaged. Now our students have a powerful reminder to help those around them belong!"</p>
+        <div class="testi-author"><strong>Mike Nakashima</strong><span>Principal, Swope School, Reno NV</span></div>
+      </div>
+      <div class="testi-card">
+        <p>"Jeff Gerber knows the importance of belonging. He will help your staff understand the importance of relationships and equip them with the tools they need to establish a school culture where fewer students long to belong."</p>
+        <div class="testi-author"><strong>Megan McCormick</strong><span>Leadership Teacher, Charles P Allen High School, Bedford NS</span></div>
+      </div>
+      <div class="testi-card">
+        <p>“Jeff spoke to my inner child with his stories. I remember being a lonely child who craved connection with my peers and adults in the room. I wish more people knew and understood Jeff’s message when I was younger.”</p>
+        <div class="testi-author"><strong>Rana Ayyash</strong><span>Parent, West Oak PS, Oakville ON</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION REEL (MOVED BELOW TESTIMONIALS) -->
+<section id="edu-reel">
+  <div class="container">
+    <div class="section-label">Watch the Education Reel</div>
+    <div class="reel-container">
+      <div class="reel-placeholder">
+        <iframe 
+          src="https://www.youtube.com/embed/yJHaAenxibw?autoplay=1&mute=1&controls=1&playsinline=1"
+          title="Jeff Gerber Education Reel"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p style="text-align:center; margin-top:16px; font-family:'Poppins',sans-serif; color:var(--gray-text);">🎓 Jeff Gerber · School Programs · Belonging Blueprint™</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEASURABLE TANGIBLE OUTCOMES (DARK) – updated Safer Environments text -->
+<section id="outcomes" class="section bg-dark">
+  <div class="container">
+    <div class="section-label">Tangible Outcomes</div>
+    <h2 class="section-title">Changes <span>You Can See and Feel</span></h2>
+    <p style="color:#ccc; max-width:700px; margin-bottom:24px;">Schools experience healthier relationships, better attendance, less disruptive behaviour after implementing the Belonging Blueprint™.</p>
+    
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <h3>Students Feel Seen</h3>
+        <p>"We all want to know that we matter." Increased connection, a safer environment, acceptance and support for their peers.</p>
+      </div>
+      <div class="outcome-card">
+        <h3>Safer Environments</h3>
+        <p>A focus on positive, supportive relationships, respect, and pro-social behaviors.</p>
+      </div>
+      <div class="outcome-card">
+        <h3>Energized Leadership</h3>
+        <p>Student leaders report a stronger sense of mission and commitment to serve their fellow students.</p>
+      </div>
+      <div class="outcome-card">
+        <h3>Staff Renewed</h3>
+        <p>Educators reconnected to purpose, united in focus, with increased buy-in and less burnout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA (LIGHT) -->
+<section class="section bg-light" style="text-align: center;">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom: 24px;">Ready to Build a School Where <span>Everyone Belongs?</span></h2>
+    <p style="font-size: 18px; margin-bottom: 32px;">Let's create a culture that students and staff never want to leave.</p>
+    <a href="contact.html" class="btn btn-red">Book Jeff for Your School</a>
+  </div>
+</section>
+
+<!-- FOOTER (DARK) with social links -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+        <p>Building cultures of belonging across North America.</p>
+      </div>
+      <div class="footer-nav">
+        <h4>Pages</h4>
+        <a href="about.html" data-page="about">About</a>
+        <a href="education.html" data-page="education">Education</a>
+        <a href="corporate.html" data-page="corporate">Corporate</a>
+        <a href="meeting-professionals.html" data-page="meeting">Meeting Pros</a>
+        <a href="merch-page.html" data-page="merch">Merch</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-nav">
+        <h4>Connect</h4>
+        <a href="mailto:jeff@jeffgerber.ca">jeff@jeffgerber.ca</a>
+        <a href="contact.html">Book Jeff</a>
+        <a href="Images/jeff gerber speaker sheet-2.pdf" download>Speaker Sheet</a>
+        <a href="#">(519-496-5769)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Jeff Gerber. All rights reserved.</p>
+      <div class="footer-social">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/jeffgpresents/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/jeff-gerber-ma-bed-b3ab70130/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.4.86 3.4 3.66z"/></svg>
+        </a>
+      </div>
+      <p style="color:#444;">Belonging Blueprint™</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', (e) => { e.stopPropagation(); mobileMenu.classList.toggle('open'); });
+    document.addEventListener('click', (e) => { if(!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) mobileMenu.classList.remove('open'); });
+  })();
+</script>
+</body>
+</html>

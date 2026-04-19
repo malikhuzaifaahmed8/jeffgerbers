@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Corporate | Jeff Gerber — Keynote Speaker & Culture Architect</title>
+  <meta name="description" content="Jeff Gerber helps corporations build cultures of belonging that drive retention, engagement, and performance. Book a corporate keynote or leadership workshop.">
+  
+  <!-- FONTS: Bebas Neue (headings) + Poppins (body) — matching education page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="Images/logo.png" type="image/x-icon">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #1e1e1e;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --red: #C41E1E;
+      --red-dark: #9E1616;
+      --black: #0A0A0A;
+      --dark-bg: #111111;
+      --dark-surface: #1A1A1A;
+      --white: #FFFFFF;
+      --light-bg: #F8F8FA;
+      --gray-light: #F0F0F2;
+      --gray-text: #444444;
+      --border-light: #E0E0E0;
+      --border-dark: #2A2A2A;
+      --section-pad: 90px 0;
+      --max-w: 1200px;
+    }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; width: 100%; }
+    .section { padding: var(--section-pad); }
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 23px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+    }
+    /* .section-label::before { content: ''; display: block; width: 30px; height: 2px; background: var(--red); } */
+    
+    h2.section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 6vw, 68px);
+      font-weight: 400;
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h2.section-title span { color: var(--red); }
+
+    /* Background alternation */
+    .bg-dark { background: var(--dark-bg); color: #fff; }
+    .bg-dark .section-title { color: #fff; }
+    .bg-white { background: var(--white); color: var(--black); }
+    .bg-light { background: var(--light-bg); color: var(--black); }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-outline-light { background: transparent; color: #fff; border: 2px solid #fff; }
+    .btn-outline-light:hover { background: #fff; color: var(--black); }
+    .btn-outline-dark { background: transparent; color: var(--black); border: 2px solid var(--black); }
+    .btn-outline-dark:hover { background: var(--black); color: #fff; }
+
+    /* ===== NAVBAR (DARK) ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2a2a2a;
+      padding: 0 24px;
+      height: 76px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; font-weight: 400;
+      letter-spacing: 1.5px; text-decoration: none; color: #fff;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+    .nav-links a {
+      color: #ccc; text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 8px 12px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; }
+    .mobile-menu {
+      display: none; position: fixed; top: 76px; left: 0; right: 0;
+      background: #0a0a0a; padding: 24px 24px 32px;
+      border-bottom: 3px solid var(--red); z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; color: #eee; text-decoration: none;
+      font-family: 'Poppins', sans-serif; font-weight: 500;
+      font-size: 16px; padding: 14px 0; border-bottom: 1px solid #333;
+    }
+
+    /* ===== HERO WITH FADED RIGHT IMAGE (faded edges, cinematic) ===== */
+    #corp-hero {
+      position: relative;
+      min-height: 90vh;
+      padding-top: 76px;
+      display: flex;
+      align-items: center;
+      background: var(--dark-bg);
+      overflow: hidden;
+    }
+    .hero-bg-image {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 100%;
+      background: url('images/bg img.jpeg') no-repeat center right/cover;
+     
+
+      opacity: 1;
+      z-index: 1;
+    
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      /* background: linear-gradient(90deg, rgba(10,10,10,0.97) 30%, rgba(10,10,10,0.25) 100%); */
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 750px;
+      padding: 80px 24px;
+    }
+    .hero-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px; font-weight: 700; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 24px;
+    }
+    .hero-content h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 9vw, 100px);
+      font-weight: 400; text-transform: uppercase;
+      line-height: 0.95; color: #fff;
+      margin-bottom: 28px;
+    }
+    .hero-content h1 span { color: var(--red); }
+    .hero-subhead {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px; font-weight: 500;
+      color: #ddd; margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    /* ===== PROGRAMS GRID (3 PROGRAMS, 3rd FULL WIDTH) ===== */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .program-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      padding: 40px 36px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .program-card.full-width-card {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 30px;
+      padding: 32px 40px;
+    }
+    .full-width-card .card-text {
+      flex: 2;
+    }
+    .program-card:hover {
+      border-color: var(--red);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+      transform: translateY(-3px);
+    }
+    .program-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px; font-weight: 400;
+      text-transform: uppercase; margin-bottom: 16px;
+      color: var(--black);
+      line-height: 1.1;
+    }
+    .program-card p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px; color: #555; line-height: 1.7;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    .program-tag {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 20px;
+    }
+    .program-card .btn {
+      align-self: flex-start;
+    }
+
+    /* ===== PROBLEM / BELIEF (DARK) ===== */
+    .split-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 32px;
+    }
+    .stat-item {
+      background: var(--dark-surface);
+      border: 1px solid #2a2a2a;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-item strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px; font-weight: 400; color: var(--red);
+      display: block; line-height: 1;
+    }
+    .stat-item span {
+      font-size: 13px; color: #aaa; text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== TESTIMONIALS (LIGHT) ===== */
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; margin-top: 48px;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      padding: 36px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .testi-card p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; color: #222; line-height: 1.7; font-style: normal;
+    }
+    .testi-author {
+      margin-top: 24px; padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .testi-author strong { display: block; font-weight: 700; color: #000; }
+    .testi-author span { font-size: 13px; color: var(--red); text-transform: uppercase; }
+
+    /* ===== CORPORATE REEL (TEDx TEASER) ===== */
+    #corp-reel {
+      background: var(--white);
+      padding: 60px 0;
+    }
+    .reel-container {
+      max-width: 800px; margin: 0 auto;
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .reel-placeholder {
+      position: relative; padding-bottom: 56.25%; height: 0;
+      background: #f0f0f0;
+    }
+    .reel-placeholder iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* ===== CLIENTS SECTION ===== */
+#clients {
+  background: var(--white);
+  padding: 80px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Heading */
+.clients-intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.clients-intro p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Container for single image */
+.clients-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BIG IMAGE */
+.clients-image img {
+  width: 100%;
+  width: 1400px;   /* controls size */
+  height: auto;
+  object-fit: contain;
+
+}
+
+
+    /* ===== FOOTER (DARK) ===== */
+    footer {
+      background: #0a0a0a;
+      color: #aaa;
+      padding: 50px 0 30px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+    .footer-nav a { color: #aaa; text-decoration: none; display: block; margin-bottom: 8px; }
+    .footer-social { display: flex; gap: 18px; margin-top: 16px; }
+    .footer-social a { color: #aaa; transition: color 0.2s; }
+    .footer-social a:hover { color: var(--red); }
+    .footer-social svg { width: 22px; height: 22px; fill: currentColor; }
+
+    /* Responsive */
+    @media(max-width: 900px) {
+      .programs-grid { grid-template-columns: 1fr; }
+      .program-card.full-width-card { flex-direction: column; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .split-layout { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 768px) {
+      .nav-links, .nav-right .btn { display: none; }
+      .hamburger { display: flex; }
+      .hero-bg-image { width: 100%; opacity: 0.25; mask-image: linear-gradient(to top, black, transparent); }
+      .hero-overlay { background: rgba(10,10,10,0.85); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DARK NAVIGATION -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="education.html">Education & Youth</a></li>
+    <li><a href="corporate.html" style="color:var(--red);">Corporate</a></li>
+    <li><a href="meeting-professionals.html">Meeting Pros</a></li>
+    <li><a href="merch-page.html">Merch</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="btn btn-red">Book Jeff</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="education.html">Education & Youth</a>
+  <a href="corporate.html">Corporate</a>
+  <a href="meeting-professionals.html">Meeting Pros</a>
+  <a href="merch-page.html">Merch</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-red">Book Jeff</a>
+</div>
+
+<!-- HERO (FADED RIGHT IMAGE, PREMIUM BLEND) -->
+<section id="corp-hero">
+  <div class="hero-bg-image"></div>
+  <div class="hero-overlay"></div>
+  <div class="container" style="position:relative; z-index:3;">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Corporate Programs</div>
+      <h1>Culture That <span>Drives</span> Results.</h1>
+      <p class="hero-subhead">When your people feel like they belong, they stay, they perform, and they lead. Jeff Gerber helps corporations build workplaces where engagement isn't a metric — it's a movement.</p>
+      <div style="display: flex; gap: 16px;">
+        <a href="contact.html" class="btn btn-red">Book a Corporate Keynote</a>
+        <a href="#programs" class="btn btn-outline-light">Explore Programs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BELIEF STATEMENT (RED BANNER) -->
+<section style="background: var(--red); padding: 60px 0;">
+  <div class="container" style="text-align: center;">
+    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; text-transform: uppercase; color: #fff; max-width: 900px; margin: 0 auto;">
+      Belonging Isn't a Perk.<br>It's Your Competitive Advantage.
+    </h2>
+    <p style="font-family: 'Poppins', sans-serif; font-size: 18px; color: rgba(255,255,255,0.9); max-width: 700px; margin: 20px auto 0;">
+      The companies winning today aren't just offering better salaries — they're building cultures where every person shows up knowing they matter.
+    </p>
+  </div>
+</section>
+
+<!-- PROGRAMS (3 OFFERINGS, 3rd FULL WIDTH) -->
+<section id="programs" class="section bg-light">
+  <div class="container">
+    <div class="section-label">Corporate Offerings</div>
+    <h2 class="section-title">Programs Built for <span>Your</span> Culture</h2>
+    <p style="font-size: 18px; color: var(--gray-text); max-width: 700px; margin-top: 16px;">
+      Whether you need an electrifying keynote, an immersive workshop, or a long-term partnership, Jeff has a format that fits your team and goals.
+    </p>
+    
+    <div class="programs-grid">
+      <!-- 1. Corporate/Organization Keynote -->
+      <div class="program-card">
+        <span class="program-tag">Keynote · 45–90 Min</span>
+        <h3>Corporate/Organization Keynote</h3>
+        <p>A high-energy, story-driven keynote that shifts how your team thinks about culture, connection, and belonging. Perfect for all-hands meetings, company retreats, and annual conferences.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      
+      <!-- 2. Leadership Workshop -->
+      <div class="program-card">
+        <span class="program-tag">Workshop · Half or Full Day</span>
+        <h3>Leadership Workshop</h3>
+        <p>A hands-on, interactive session for leadership teams. Managers and executives leave with concrete frameworks for building cultures of belonging within their departments and direct reports.</p>
+        <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+      </div>
+      
+      <!-- 3. Team Retreat Experience (FULL WIDTH, updated description) -->
+      <div class="program-card full-width-card">
+        <div class="card-text">
+          <span class="program-tag">Immersive · Multi-Day</span>
+          <h3>Team Retreat Experience</h3>
+          <p>Getting away from the office can be just the spark it takes to have a culture breakthrough. A multi-session immersive retreat gives your team the time and the tools for cultural transformation.</p>
+          <a href="contact.html" class="btn btn-outline-dark">Book This Program</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM (DARK) – updated stats, companies in North America -->
+<section id="the-problem" class="section bg-dark">
+  <div class="container">
+    <div class="split-layout">
+      <div>
+        <div class="section-label">The Real Crisis</div>
+        <h2 class="section-title">Your People Are <span>Disconnected.</span></h2>
+        <p style="color: #ccc; font-size: 17px; line-height: 1.7; margin-top: 20px;">
+          Quiet quitting. High turnover. Disengaged teams. The research is clear — most employees don't feel like they truly belong at work. And when people don't belong, they don't perform.
+        </p>
+        <p style="color: #aaa; margin-top: 16px;">
+          The cost isn't just cultural — it's financial. Disengaged employees cost companies in North America over $550 billion annually in lost productivity.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-item"><strong>80%</strong><span>Not engaged globally</span></div>
+          <div class="stat-item"><strong>$550B</strong><span>Lost annually (NA)</span></div>
+          <div class="stat-item"><strong>52%</strong><span>Preventable turnover</span></div>
+          <div class="stat-item"><strong>56%</strong><span>Higher NPS with belonging</span></div>
+        </div>
+      </div>
+      <div style="background: var(--dark-surface); border: 1px solid #2a2a2a; padding: 48px 40px;">
+        <p style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; font-weight: 400; text-transform: uppercase; color: #fff; margin-bottom: 24px;">"The single biggest driver of business outcomes is <span style="color: var(--red);">emotional commitment.</span>"</p>
+        <p style="color: #aaa; font-style: italic; margin-bottom: 32px;">— Supported by Gallup's State of the Global Workplace</p>
+        <div class="section-label" style="margin-bottom: 16px;">Jeff's Answer</div>
+        <p style="color: #ccc; line-height: 1.7;">
+          Jeff doesn't just talk about belonging — he gives your team a shared language, tangible tools, and an emotional anchor that changes how people show up every single day. The result isn't just a better vibe. It's measurable, sustainable performance.
+        </p>
+        <div style="margin-top: 32px;">
+          <a href="contact.html" class="btn btn-red">Start the Conversation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (LIGHT) – 3 REAL CORPORATE TESTIMONIALS -->
+<section id="testimonials" class="section bg-white">
+  <div class="container">
+    <div class="section-label">What Clients Say</div>
+    <h2 class="section-title">Real Voices, <span>Real Impact</span></h2>
+    
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>“Jeff’s presentation to our hospital staff was amazing. He had great points about the importance of belonging. It was very uplifting and easy to listen to.”</p>
+        <div class="testi-author"><strong>Janey McDonnell</strong><span>Columbia Basin Hospital, Ephrata, WA</span></div>
+      </div>
+      <div class="testi-card">
+        <p>“Jeff’s presentation on the impact of belonging was very well received by our entire organization. It was a wonderful way to reinforce the theme of community building.”</p>
+        <div class="testi-author"><strong>Jimmy Canton</strong><span>Executive Director, Hole in the Wall Gang Camp, Ashford CT</span></div>
+      </div>
+      <div class="testi-card">
+        <p>“Jeff Gerber is an exceptional speaker and touches the lives of his audience by sharing his own personal experiences and connecting it to how belonging is a shared desire among all of us. He has a way with words that inspires communities to spread love, highlighting that humans share a common need for connection.”</p>
+        <div class="testi-author"><strong>Shivani Rai</strong><span>HOBY Western Ontario</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE REEL (TEDx TEASER) -->
+<section id="corp-reel">
+  <div class="container">
+    <div class="section-label">Corporate Reel</div>
+    <div class="reel-container">
+      <div class="reel-placeholder">
+        <iframe 
+          src="https://www.youtube.com/embed/DB1TqFVNsuA?autoplay=1&mute=1"
+          title="Jeff Gerber TEDx Teaser"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p style="text-align:center; margin-top:16px; font-family:'Poppins',sans-serif; color:var(--gray-text);">🎤 TEDx Teaser · Belonging Blueprint™</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS (WHITE) – same logos as speaker sheet / landing page -->
+<section id="clients" class="section bg-light">
+  <div class="container">
+    <div class="section-label">Trusted By</div>
+    <h2 class="section-title">Organizations Across <span>North America</span></h2>
+    <section id="clients">
+  <div class="container">
+    
+    <div class="clients-intro">
+      <p>Trusted by schools, corporations & associations</p>
+    </div>
+
+    <!-- ONE BIG IMAGE ONLY -->
+    <div class="clients-image">
+      <img src="Images/Copy of Untitled.png" alt="Our Clients">
+    </div>
+
+  </div>
+</section>
+  </div>
+</section>
+
+<!-- FINAL CTA (DARK) -->
+<section class="section bg-dark" style="text-align: center;">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom: 24px;">Your Team Deserves a Culture They're <span>Proud</span> to Show Up For.</h2>
+    <p style="font-size: 18px; color: #ccc; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">Jeff's calendar fills fast. Reach out today to check availability and start building something your team will remember.</p>
+    <div style="display: flex; gap: 16px; justify-content: center;">
+      <a href="contact.html" class="btn btn-red">Book Jeff for Your Next Event</a>
+      <a href="Images/jeff gerber speaker sheet-2.pdf" download class="btn btn-outline-light">Download Speaker Sheet</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (DARK) with social icons -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+        <p style="color:#888; margin-top:12px;">Building cultures of belonging across North America.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/jeffgpresents/?hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+          <a href="https://www.linkedin.com/in/jeff-gerber-ma-bed-b3ab70130/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.4.86 3.4 3.66z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4 style="color:var(--red);">Pages</h4>
+        <a href="about.html">About</a><a href="education.html">Education</a><a href="corporate.html">Corporate</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-nav">
+        <h4 style="color:var(--red);">Connect</h4>
+        <a href="mailto:jeff@jeffgerber.ca">jeff@jeffgerber.ca</a><a href="contact.html">Book Jeff</a><a href="#">Speaker Sheet</a> <a href="#">(519-496-5769)</a>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:40px; color:#555; font-size:13px;">
+      <p>© 2025 Jeff Gerber. All rights reserved.</p>
+      <p>Belonging Blueprint™</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', (e) => { e.stopPropagation(); mobileMenu.classList.toggle('open'); });
+    document.addEventListener('click', (e) => { if(!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) mobileMenu.classList.remove('open'); });
+  })();
+</script>
+</body>
+</html>

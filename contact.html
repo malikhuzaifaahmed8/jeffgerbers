@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Contact & Book Jeff | Jeff Gerber — Keynote Speaker</title>
+  <meta name="description" content="Book Jeff Gerber for your next keynote, school assembly, or corporate event. Fill out the inquiry form and Jeff's team will respond within 1–2 business days." />
+  
+  <!-- FONTS: Bebas Neue (headings) + Poppins (body) for consistency -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="Images/logo.png" type="image/x-icon">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0A0A0A;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --red: #C41E1E;
+      --red-dark: #9E1616;
+      --black: #0A0A0A;
+      --dark-bg: #111111;
+      --dark-surface: #1A1A1A;
+      --white: #FFFFFF;
+      --light-bg: #F8F8FA;
+      --gray-light: #F0F0F2;
+      --gray-text: #444444;
+      --border-light: #E0E0E0;
+      --border-dark: #2A2A2A;
+      --max-w: 1200px;
+    }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; width: 100%; }
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 23px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+    }
+    /* .section-label::before { content: ''; display: block; width: 30px; height: 2px; background: var(--red); } */
+    
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 6vw, 68px);
+      font-weight: 400;
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h2 span { color: var(--red); }
+
+    /* Light section overrides */
+    .bg-light {
+      background: var(--light-bg);
+      color: var(--black);
+    }
+    .bg-light .section-label { color: var(--red); }
+    .bg-light h2 { color: var(--black); }
+    .bg-light p { color: var(--gray-text); }
+
+    .bg-white {
+      background: var(--white);
+      color: var(--black);
+    }
+    .bg-white .section-label { color: var(--red); }
+    .bg-white h2 { color: var(--black); }
+    .bg-white p { color: var(--gray-text); }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-outline-light { background: transparent; color: #fff; border: 2px solid #fff; }
+    .btn-outline-light:hover { background: #fff; color: var(--black); }
+    .btn-outline-dark { background: transparent; color: var(--black); border: 2px solid var(--black); }
+    .btn-outline-dark:hover { background: var(--black); color: #fff; }
+
+    /* ===== NAVBAR (DARK) ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2a2a2a;
+      padding: 0 24px;
+      height: 76px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; font-weight: 400;
+      letter-spacing: 1.5px; text-decoration: none; color: #fff;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+    .nav-links a {
+      color: #ccc; text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 8px 12px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; }
+    .mobile-menu {
+      display: none; position: fixed; top: 76px; left: 0; right: 0;
+      background: #0a0a0a; padding: 24px 24px 32px;
+      border-bottom: 3px solid var(--red); z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; color: #eee; text-decoration: none;
+      font-family: 'Poppins', sans-serif; font-weight: 500;
+      font-size: 16px; padding: 14px 0; border-bottom: 1px solid #333;
+    }
+
+    /* ===== HERO (DARK) ===== */
+    .contact-hero {
+      position: relative;
+      padding: 130px 0 80px;
+      background: var(--dark-bg);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 400;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .hero-headline span { color: var(--red); }
+    .hero-sub {
+      font-size: 17px;
+      color: #bbb;
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+
+    /* ===== CONTACT CARDS (DARK) ===== */
+    .hero-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-card {
+      background: var(--dark-surface);
+      border: 1px solid #2a2a2a;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .contact-card:hover { border-color: var(--red); transform: translateX(4px); }
+    .card-icon-box {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: rgba(196,30,30,0.12);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-icon-box svg {
+      width: 22px; height: 22px;
+      stroke: var(--red); fill: none; stroke-width: 2;
+    }
+    .card-text strong {
+      display: block;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: #888;
+      margin-bottom: 4px;
+    }
+    .card-text span {
+      font-size: 15px; font-weight: 500; color: #ddd;
+    }
+    .card-arrow {
+      margin-left: auto; flex-shrink: 0;
+      color: #555;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .contact-card:hover .card-arrow { color: var(--red); transform: translateX(4px); }
+    .card-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* ===== RED STATS STRIP ===== */
+    .strip {
+      background: var(--red);
+      padding: 28px 0;
+    }
+    .strip-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .strip-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 400; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .strip-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+    }
+    .strip-stat { text-align: center; }
+    .strip-stat .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px; font-weight: 400; display: block; line-height: 1;
+    }
+    .strip-stat .lbl {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; opacity: 0.8;
+    }
+
+    /* ===== BOOKING SECTION (DARK) ===== */
+    .booking-section {
+      padding: 100px 0;
+      background: var(--dark-bg);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 70px;
+      align-items: start;
+    }
+    .booking-info h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 400; text-transform: uppercase;
+      line-height: 1.05; margin-bottom: 20px;
+    }
+    .booking-info > p {
+      font-size: 15px; color: #aaa; line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    /* Process steps */
+    .process-steps { margin-bottom: 48px; }
+    .process-step {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #1f1f1f;
+    }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px; font-weight: 400;
+      color: rgba(196,30,30,0.3);
+      line-height: 1;
+      width: 44px; flex-shrink: 0;
+    }
+    .step-body strong {
+      display: block; font-size: 14px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px; color: #ddd;
+      margin-bottom: 4px;
+    }
+    .step-body p { font-size: 13px; color: #888; line-height: 1.6; }
+
+    /* ===== BOOKING FORM (DARK CARD) ===== */
+    .booking-form-wrap {
+      background: var(--dark-surface);
+      border: 1px solid #252525;
+    }
+    .form-header {
+      background: var(--red);
+      padding: 24px 36px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .form-header h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; font-weight: 400; text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .form-body { padding: 36px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: #888; margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; background: #1e1e1e; border: 1px solid #333;
+      color: #fff; padding: 14px 16px; font-family: 'Poppins', sans-serif;
+      font-size: 14px; outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--red); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .budget-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .budget-opt input { display: none; }
+    .budget-opt label {
+      display: block; background: #1e1e1e; border: 1px solid #333;
+      padding: 12px 10px; text-align: center; cursor: pointer;
+      font-size: 12px; font-weight: 600; text-transform: uppercase; color: #777;
+    }
+    .budget-opt input:checked + label {
+      background: rgba(196,30,30,0.15);
+      border-color: var(--red); color: #fff;
+    }
+
+    .audience-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .check-opt input { display: none; }
+    .check-opt label {
+      display: flex; align-items: center; gap: 8px;
+      background: #1e1e1e; border: 1px solid #333;
+      padding: 11px 14px; cursor: pointer;
+      font-size: 12px; font-weight: 600; text-transform: uppercase; color: #777;
+    }
+    .check-opt label::before {
+      content: ''; width: 14px; height: 14px; border: 1px solid #555;
+    }
+    .check-opt input:checked + label {
+      background: rgba(196,30,30,0.12);
+      border-color: var(--red); color: #ddd;
+    }
+    .check-opt input:checked + label::before {
+      background: var(--red); border-color: var(--red);
+    }
+
+    .btn-submit {
+      padding: 16px 40px;
+      font-size: 14px; letter-spacing: 2px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .form-success {
+      display: none; padding: 60px 40px; text-align: center;
+    }
+    .form-success.visible { display: block; }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: rgba(196,30,30,0.12);
+      border: 2px solid var(--red);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .success-icon svg { width: 32px; height: 32px; stroke: var(--red); }
+
+    /* ===== FAQ SECTION (WHITE/LIGHT) ===== */
+    .faq-section {
+      padding: 90px 0;
+      background: var(--light-bg);
+      color: var(--black);
+    }
+    .faq-section .section-label { color: var(--red); }
+    .faq-section h2 { color: var(--black); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--black);
+      text-align: left;
+      padding: 22px 28px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px; font-weight: 600;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .faq-q:hover { color: var(--red); }
+    .faq-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      border: 1px solid #ccc;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .faq-icon svg { width: 12px; height: 12px; stroke: #666; stroke-width: 2.5; }
+    .faq-item.open .faq-icon { background: var(--red); border-color: var(--red); transform: rotate(45deg); }
+    .faq-item.open .faq-icon svg { stroke: #fff; }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 28px;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 24px; }
+    .faq-a p {
+      font-size: 15px; color: #555; line-height: 1.7;
+      border-top: 1px solid #e0e0e0; padding-top: 16px;
+    }
+
+    /* ===== TESTIMONIAL STRIP (WHITE) ===== */
+    .testi-strip {
+      padding: 90px 0;
+      background: var(--white);
+      color: var(--black);
+    }
+    .testi-strip .section-label { color: var(--red); }
+    .testi-strip h2 { color: var(--black); }
+    .testi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+    .testi-card {
+      background: var(--light-bg);
+      border: 1px solid var(--border-light);
+      padding: 32px 28px;
+      border-radius: 4px;
+    }
+    .testi-card::before {
+      content: '"';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px; font-weight: 400; color: var(--red);
+      line-height: 1; display: block; margin-bottom: 8px; opacity: 0.6;
+    }
+    .testi-card p { font-size: 15px; color: #333; line-height: 1.7; font-style: italic; }
+    .testi-author { margin-top: 20px; padding-top: 18px; border-top: 1px solid #ddd; }
+    .testi-author strong { display: block; font-size: 14px; font-weight: 700; color: var(--black); }
+    .testi-author span { font-size: 12px; color: var(--red); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ===== BOTTOM CTA (DARK) ===== */
+    .bottom-cta {
+      background: var(--dark-bg);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 400; text-transform: uppercase;
+      margin-bottom: 16px; color: #fff;
+    }
+    .bottom-cta p { font-size: 18px; color: #aaa; margin-bottom: 36px; }
+    .bottom-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== FOOTER (DARK) ===== */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1e1e1e;
+      padding: 50px 0 30px;
+    }
+    .footer-inner {
+      display: flex; gap: 48px; flex-wrap: wrap;
+      justify-content: space-between; margin-bottom: 40px;
+    }
+    .footer-nav h4 {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: #666; margin-bottom: 16px;
+    }
+    .footer-nav a {
+      display: block; color: #888; text-decoration: none;
+      font-size: 14px; margin-bottom: 10px;
+    }
+    .footer-nav a:hover { color: var(--red); }
+    .footer-bottom {
+      border-top: 1px solid #1a1a1a;
+      padding-top: 24px;
+      display: flex; justify-content: space-between;
+      color: #555; font-size: 13px;
+    }
+
+    /* Responsive */
+    @media(max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .testi-row { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 768px) {
+      .nav-links, .nav-right .btn { display: none; }
+      .hamburger { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DARK NAVIGATION -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="education.html">Education & Youth</a></li>
+    <li><a href="corporate.html">Corporate</a></li>
+    <li><a href="meeting-professionals.html">Meeting Pros</a></li>
+    <li><a href="merch-page.html">Merch</a></li>
+    <li><a href="contact.html" style="color:var(--red);">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#booking-form" class="btn btn-red">Book Jeff</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="education.html">Education & Youth</a>
+  <a href="corporate.html">Corporate</a>
+  <a href="meeting-professionals.html">Meeting Pros</a>
+  <a href="merch-page.html">Merch</a>
+  <a href="contact.html">Contact</a>
+  <a href="#booking-form" class="btn btn-red">Book Jeff</a>
+</div>
+
+<!-- HERO (DARK) -->
+<section class="contact-hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="section-label">Book Jeff</div>
+        <h1 class="hero-headline">Let's Build<br>Something<br><span>Unforgettable</span></h1>
+        <p class="hero-sub">Every great event starts with a single conversation. Whether you're planning a school assembly, leadership summit, or corporate keynote — Jeff's team will craft the perfect experience.</p>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <span style="display:flex; align-items:center; gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 1–2 Day Response</span>
+          <span style="display:flex; align-items:center; gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Customized Programs</span>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <a href="mailto:jeff@jeffgerber.ca" class="contact-card">
+          <div class="card-icon-box"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="card-text"><strong>Email</strong><span>jeff@jeffgerber.ca</span></div>
+          <div class="card-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </a>
+        <a href="#booking-form" class="contact-card">
+          <div class="card-icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="card-text"><strong>Book an Event</strong><span>Submit inquiry below</span></div>
+          <div class="card-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RED STATS STRIP (UPDATED NUMBERS) -->
+<div class="strip">
+  <div class="container">
+    <div class="strip-inner">
+      <div class="strip-text">Trusted By Schools, Corporations & Organizations</div>
+      <div class="strip-stats">
+        <div class="strip-stat"><span class="num">300+</span><span class="lbl">Events</span></div>
+        <div class="strip-stat"><span class="num">100K+</span><span class="lbl">Impacted</span></div>
+        <div class="strip-stat"><span class="num">96%</span><span class="lbl">NPS</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING SECTION (DARK) -->
+<section class="booking-section" id="booking-form">
+  <div class="container">
+    <div class="booking-grid">
+      <div class="booking-info">
+        <div class="section-label">Inquiry Process</div>
+        <h2>What Happens<br><span>After You Submit</span></h2>
+        <p>Jeff personally reviews every inquiry. Here's exactly what to expect.</p>
+        <div class="process-steps">
+          <div class="process-step"><div class="step-num">01</div><div class="step-body"><strong>Submit Your Inquiry</strong><p>Fill out the form with your event details.</p></div></div>
+          <div class="process-step"><div class="step-num">02</div><div class="step-body"><strong>Team Responds</strong><p>Response within 1–2 business days.</p></div></div>
+          <div class="process-step"><div class="step-num">03</div><div class="step-body"><strong>Discovery Call</strong><p>20-min call with Jeff to align.</p></div></div>
+          <div class="process-step"><div class="step-num">04</div><div class="step-body"><strong>Customized Proposal</strong><p>Tailored program and pricing.</p></div></div>
+        </div>
+      </div>
+
+      <div class="booking-form-wrap">
+        <div class="form-header"><h3>Book Jeff Gerber</h3><span>Free & No Obligation</span></div>
+        <div class="form-body" id="formBody">
+          <div class="form-row">
+            <div class="form-group"><label>First Name *</label><input type="text" id="f-first" placeholder="First name"></div>
+            <div class="form-group"><label>Last Name *</label><input type="text" id="f-last" placeholder="Last name"></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input type="email" id="f-email" placeholder="your@email.com"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone</label><input type="tel" id="f-phone" placeholder="+1 (555) 000-0000"></div>
+            <div class="form-group"><label>Organization *</label><input type="text" id="f-org" placeholder="Your organization"></div>
+          </div>
+          <div class="form-group"><label>Event Type *</label><select id="f-type"><option value="">Select...</option><option>School Assembly</option><option>Student Leadership Conference</option><option>Corporate Keynote</option><option>Association Conference</option><option>Professional Development</option><option>Other</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label>Event Date</label><input type="date" id="f-date"></div>
+            <div class="form-group"><label>Audience Size</label><select id="f-size"><option value="">Select...</option><option>Under 100</option><option>100–250</option><option>250–500</option><option>500–1000</option><option>1000+</option></select></div>
+          </div>
+          <div class="form-group"><label>Primary Audience</label>
+            <div class="audience-checks">
+              <div class="check-opt"><input type="checkbox" id="aud-students"><label for="aud-students">Students</label></div>
+              <div class="check-opt"><input type="checkbox" id="aud-educators"><label for="aud-educators">Educators</label></div>
+              <div class="check-opt"><input type="checkbox" id="aud-corporate"><label for="aud-corporate">Corporate</label></div>
+              <div class="check-opt"><input type="checkbox" id="aud-leaders"><label for="aud-leaders">Leaders</label></div>
+            </div>
+          </div>
+          <div class="form-group"><label>Approximate Budget</label>
+            <div class="budget-options">
+              <div class="budget-opt"><input type="radio" name="budget" id="bud-1"><label for="bud-1">Under $5K</label></div>
+              <div class="budget-opt"><input type="radio" name="budget" id="bud-2"><label for="bud-2">$5K–$15K</label></div>
+              <div class="budget-opt"><input type="radio" name="budget" id="bud-3"><label for="bud-3">$15K+</label></div>
+            </div>
+          </div>
+          <div class="form-group"><label>Tell Jeff About Your Event *</label><textarea id="f-msg" placeholder="Describe your event — goals, theme, audience..."></textarea></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; color:#777;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#777" style="margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Your info is private</span>
+            <button class="btn btn-red btn-submit" onclick="submitForm()">Send Inquiry <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3 style="font-family:'Bebas Neue'; font-size:32px;">You're All Set!</h3>
+          <p>Thanks for reaching out. Jeff's team will review your inquiry and get back to you within 1–2 business days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION (LIGHT/WHITE) – updated virtual event answer -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-label">Common Questions</div>
+    <h2>Frequently <span>Asked</span></h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How far in advance should I book?<span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>We recommend 3–6 months in advance, especially for peak seasons (back-to-school, spring conferences).</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Does Jeff speak for schools/non-profits?<span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Absolutely. Jeff offers flexible pricing for educational and non-profit organizations.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can Jeff customize his presentation?<span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Every program is tailored to your specific audience, industry, and objectives.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Does Jeff do virtual events?<span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+        <div class="faq-a"><p>Yes — Jeff has experience delivering high-quality virtual and hybrid trainings and keynotes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL STRIP (WHITE) – heading updated + new testimonials added -->
+<section class="testi-strip">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">What Clients Say</div>
+    <h2 style="text-align:center;">PUT JEFF TO <span>WORK FOR YOU</span></h2>
+    <div class="testi-row">
+      <div class="testi-card">
+        <p>“Jeff was great. Thank you so much for coming out and speaking for us! Everyone loved what you said and thought you were pretty funny as well! I hope you had as much fun as we did!”</p>
+        <div class="testi-author"><strong>Tracey Robinson</strong><span>Lions Clubs International</span></div>
+      </div>
+      <div class="testi-card">
+        <p>“Our staff are still talking about all they learned from you. Couldn’t have been happier to have you here.”</p>
+        <div class="testi-author"><strong>Sarah Facy</strong><span>Director Camp Wabanaki Y Camp</span></div>
+      </div>
+      <div class="testi-card">
+        <p>“Jeff provided the best professional development around culture and connection that I have ever had. Engaging, insightful and powerful.”</p>
+        <div class="testi-author"><strong>Alyssa Jackson</strong><span>Upper Canada District School Board</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA (DARK) -->
+<section class="bottom-cta">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Ready to Book?</div>
+    <h2>Your Audience Deserves<br>A <span>Transformational</span> Experience</h2>
+    <p>Partner with Jeff Gerber and give your people something they'll carry with them for life.</p>
+    <div class="bottom-cta-btns">
+      <a href="#booking-form" class="btn btn-red">Submit Booking Inquiry</a>
+      <a href="mailto:jeff@jeffgerber.ca" class="btn btn-outline-light">Email Jeff Directly</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (DARK) with social links -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+        <p>Building cultures of belonging across North America.</p>
+      </div>
+      <div class="footer-nav">
+        <h4>Pages</h4>
+        <a href="about.html" data-page="about">About</a>
+        <a href="education.html" data-page="education">Education</a>
+        <a href="corporate.html" data-page="corporate">Corporate</a>
+        <a href="meeting-professionals.html" data-page="meeting">Meeting Pros</a>
+        <a href="merch-page.html" data-page="merch">Merch</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-nav">
+        <h4>Connect</h4>
+        <a href="mailto:jeff@jeffgerber.ca">jeff@jeffgerber.ca</a>
+        <a href="contact.html">Book Jeff</a>
+        <a href="Images/jeff gerber speaker sheet-2.pdf" download>Speaker Sheet</a>
+        <a href="#">(519-496-5769)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Jeff Gerber. All rights reserved.</p>
+      <div class="footer-social">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/jeffgpresents/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/jeff-gerber-ma-bed-b3ab70130/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.4.86 3.4 3.66z"/></svg>
+        </a>
+      </div>
+      <p style="color:#444;">Belonging Blueprint™</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', (e) => { e.stopPropagation(); mobileMenu.classList.toggle('open'); });
+    document.addEventListener('click', (e) => { if(!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) mobileMenu.classList.remove('open'); });
+    
+    window.submitForm = function() {
+      const first = document.getElementById('f-first').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const org = document.getElementById('f-org').value.trim();
+      const type = document.getElementById('f-type').value;
+      const msg = document.getElementById('f-msg').value.trim();
+      if (!first || !email || !org || !type || !msg) {
+        alert('Please fill in all required fields (marked with *).');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email.'); return; }
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('visible');
+    };
+
+    window.toggleFaq = function(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    };
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

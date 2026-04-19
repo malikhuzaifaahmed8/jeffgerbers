@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Merchandise | Jeff Gerber — Wear the Message</title>
+  <meta name="description" content="Official Jeff Gerber merchandise. Wear the message of belonging.">
+  
+  <!-- FONTS: Bebas Neue (headings) + Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="Images/logo.png" type="image/x-icon">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #1e1e1e;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --red: #C41E1E;
+      --red-dark: #9E1616;
+      --black: #0A0A0A;
+      --dark-bg: #111111;
+      --white: #FFFFFF;
+      --light-bg: #F8F8FA;
+      --border-light: #E0E0E0;
+      --section-pad: 90px 0;
+      --max-w: 1200px;
+    }
+
+    /* ===== UTILITY ===== */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; width: 100%; }
+    .section { padding: var(--section-pad); }
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 23px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+    }
+    /* .section-label::before { content: ''; display: block; width: 30px; height: 2px; background: var(--red); } */
+    
+    h2.section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 6vw, 68px);
+      font-weight: 400;
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h2.section-title span { color: var(--red); }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-outline-dark { background: transparent; color: var(--black); border: 2px solid var(--black); }
+    .btn-outline-dark:hover { background: var(--black); color: #fff; }
+
+    /* ===== NAVBAR (DARK) ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2a2a2a;
+      padding: 0 24px;
+      height: 76px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; font-weight: 400;
+      letter-spacing: 1.5px; text-decoration: none; color: #fff;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+    .nav-links a {
+      color: #ccc; text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 500;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 8px 12px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; }
+    .mobile-menu {
+      display: none; position: fixed; top: 76px; left: 0; right: 0;
+      background: #0a0a0a; padding: 24px 24px 32px;
+      border-bottom: 3px solid var(--red); z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; color: #eee; text-decoration: none;
+      font-family: 'Poppins', sans-serif; font-weight: 500;
+      font-size: 16px; padding: 14px 0; border-bottom: 1px solid #333;
+    }
+
+    /* ===== PAGE HERO (DARK) ===== */
+    .page-hero {
+      padding-top: 76px;
+      padding-bottom: 60px;
+      background: var(--dark-bg);
+      color: #fff;
+    }
+    .page-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 9vw, 100px);
+      font-weight: 400; text-transform: uppercase;
+      line-height: 0.95;
+    }
+    .page-hero h1 span { color: var(--red); }
+
+    /* ===== MERCH GRID (3 COLUMNS) ===== */
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .merch-item {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+    }
+    .merch-item:hover {
+      border-color: var(--red);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+      transform: translateY(-4px);
+    }
+    .merch-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .merch-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .merch-info {
+      padding: 24px 20px 28px;
+      text-align: center;
+    }
+    .merch-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+    .merch-info p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    /* ===== STORE CTA ===== */
+    .store-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ===== FOOTER (DARK) ===== */
+    footer {
+      background: #0a0a0a;
+      color: #aaa;
+      padding: 50px 0 30px;
+      margin-top: 60px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+    .footer-nav a { color: #aaa; text-decoration: none; display: block; margin-bottom: 8px; }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .nav-links, .nav-right .btn { display: none; }
+      .hamburger { display: flex; }
+      .merch-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DARK NAVIGATION -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="education.html">Education & Youth</a></li>
+    <li><a href="corporate.html">Corporate</a></li>
+    <li><a href="meeting-professionals.html">Meeting Pros</a></li>
+    <li><a href="merch-page.html" style="color:var(--red);">Merch</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="contact.html" class="btn btn-red">Book Jeff</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="education.html">Education & Youth</a>
+  <a href="corporate.html">Corporate</a>
+  <a href="meeting-professionals.html">Meeting Pros</a>
+  <a href="merch-page.html">Merch</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-red">Book Jeff</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="section-label" style="color:#fff;">Official Merch</div>
+    <h1>Wear the <span>Message</span></h1>
+    <p style="font-size:18px; color:#ccc; max-width:600px; margin-top:16px;">
+      Jeff's merchandise is a daily reminder that belonging matters. Every piece carries a message worth wearing.
+    </p>
+  </div>
+</section>
+
+<!-- MERCH SECTION (3 CATEGORIES WITH STORE IMAGES) -->
+<section class="section" style="background: var(--light-bg);">
+  <div class="container">
+    <div class="section-label">The Collection</div>
+    <h2 class="section-title">Carry the <span>Mission</span></h2>
+    
+    <div class="merch-grid">
+      <!-- T-Shirts (category 1) -->
+      <div class="merch-item">
+        <div class="merch-img">
+          <img src="Images/belong (2).png" alt="T-Shirts collection" loading="lazy">
+        </div>
+        <div class="merch-info">
+          <h3>T-Shirts</h3>
+          <p>Premium cotton tees with the BeLONG message.</p>
+        </div>
+      </div>
+      
+      <!-- Hoodies (category 2) -->
+      <div class="merch-item">
+        <div class="merch-img">
+          <img src="Images/blongss (1).png" alt="Hoodies collection" loading="lazy">
+        </div>
+        <div class="merch-info">
+          <h3>Hoodies</h3>
+          <p>Cozy pullovers built for comfort and impact.</p>
+        </div>
+      </div>
+      
+      <!-- Accessories (category 3) -->
+      <div class="merch-item">
+        <div class="merch-img">
+          <img src="Images/4.png" alt="Accessories collection" loading="lazy">
+        </div>
+        <div class="merch-info">
+          <h3>Accessories</h3>
+          <p>Mugs, hats, stickers & more to spread belonging.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Single link to store (Redbubble) -->
+    <div class="store-cta">
+      <a href="https://www.redbubble.com/people/jeffgerber/shop" target="_blank" class="btn btn-red">Shop the Full Collection</a>
+      <p style="margin-top: 16px; font-size: 14px; color: #666;">All orders processed securely through Redbubble</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (DARK) with social links -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span>Jeff</span> Gerber</a>
+        <p>Building cultures of belonging across North America.</p>
+      </div>
+      <div class="footer-nav">
+        <h4>Pages</h4>
+        <a href="about.html" data-page="about">About</a>
+        <a href="education.html" data-page="education">Education</a>
+        <a href="corporate.html" data-page="corporate">Corporate</a>
+        <a href="meeting-professionals.html" data-page="meeting">Meeting Pros</a>
+        <a href="merch-page.html" data-page="merch">Merch</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-nav">
+        <h4>Connect</h4>
+        <a href="mailto:jeff@jeffgerber.ca">jeff@jeffgerber.ca</a>
+        <a href="contact.html">Book Jeff</a>
+        <a href="Images/jeff gerber speaker sheet-2.pdf" download>Speaker Sheet</a>
+        <a href="#">(519-496-5769)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Jeff Gerber. All rights reserved.</p>
+      <div class="footer-social">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/jeffgpresents/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/jeff-gerber-ma-bed-b3ab70130/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.4.86 3.4 3.66z"/></svg>
+        </a>
+      </div>
+      <p style="color:#444;">Belonging Blueprint™</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    hamburger.addEventListener('click', (e) => { e.stopPropagation(); mobileMenu.classList.toggle('open'); });
+    document.addEventListener('click', (e) => { if(!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) mobileMenu.classList.remove('open'); });
+  })();
+</script>
+</body>
+</html>
